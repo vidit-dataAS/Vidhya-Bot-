@@ -1,0 +1,30 @@
+# --- Vidhya Bot: ONLINE/real mode (Groq LLM + real embeddings + ChromaDB) ---
+# Generation is hosted (Groq, no install). Embeddings run locally via
+# sentence-transformers (pulls PyTorch, ~250 MB) and RAG persists in ChromaDB.
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic[email]==2.10.3
+pydantic-settings==2.7.0
+python-multipart==0.0.18
+python-jose[cryptography]==3.3.0
+httpx==0.28.1
+python-dotenv==1.0.1
+loguru==0.7.3
+# lightweight language detection (no heavy ML)
+langdetect==1.0.9
+# YouTube transcript fetching (pure-python, lightweight)
+# 1.x uses YouTube's current API; older 0.6.x returns empty responses.
+youtube-transcript-api==1.2.4
+# Fallback used when YouTube IP-blocks the direct transcript API (HTTP 429).
+# More robust extraction + optional authenticated requests via cookies.
+yt-dlp>=2025.12.08
+
+# --- Real embeddings + persistent vector store (online/real mode) ---
+# sentence-transformers pulls PyTorch (CPU) on first install (~250 MB).
+sentence-transformers==5.6.0
+chromadb==1.5.9
+
+# --- Voice input (Whisper STT). Needs ffmpeg on PATH for audio decoding. ---
+openai-whisper==20250625
+# --- Web research (HTTP scrape of DuckDuckGo; no browser/driver needed) ---
+beautifulsoup4==4.15.0

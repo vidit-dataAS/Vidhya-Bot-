@@ -1,0 +1,36 @@
+# --- Vidhya Bot: FULL mode (real models, RAG, speech, research) ---
+# Install on top of requirements.txt:  pip install -r requirements-full.txt
+-r requirements.txt
+
+# Agentic orchestration
+langchain==0.3.13
+langchain-community==0.3.13
+langgraph==0.2.59
+crewai==0.86.0
+
+# LLM providers
+openai==1.58.1
+transformers==4.47.1
+torch==2.5.1
+accelerate==1.2.1
+
+# Embeddings & RAG
+sentence-transformers==3.3.1
+chromadb==0.5.23
+faiss-cpu==1.9.0
+# pinecone-client==5.0.1   # uncomment if using Pinecone
+
+# Speech
+openai-whisper==20240930
+faster-whisper==1.1.0
+
+# Web research automation
+selenium==4.27.1
+beautifulsoup4==4.12.3
+webdriver-manager==4.0.2
+
+# Structured DB + cache
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+redis==5.2.1
+alembic==1.14.0
