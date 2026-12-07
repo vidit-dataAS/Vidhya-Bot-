@@ -10,6 +10,23 @@ generate study material, build quizzes, evaluate answers, and adapt to each lear
 
 ---
 
+## 📸 Overview
+
+![Vidhya Bot — landing](docs/screenshots/home.jpg)
+
+| 💬 Agentic Tutor | 📊 Learning Dashboard |
+|:---:|:---:|
+| ![Tutor chat with agent workflow](docs/screenshots/tutor-chat.jpg) | ![Learning dashboard](docs/screenshots/dashboard.jpg) |
+| Multi-agent answers with a live **agent-workflow trace** (Intent → Planner → Retrieval → Teacher → Quality → Translation) | Live agent ecosystem, knowledge base & 14 supported languages |
+
+### ▶️ YouTube Summarizer
+
+![YouTube summarizer](docs/screenshots/summarizer.jpg)
+
+> Paste a video link → agents fetch the transcript, summarize it in your language, and index it into RAG so you can ask follow-up questions in chat.
+
+---
+
 ## ✨ Highlights
 
 - 🤖 **Multi-agent ecosystem** — Intent → Planner → Research → Retrieval → Teacher → Assessment → Quality → Translation.
