@@ -1,0 +1,50 @@
+# Render Blueprint for the Vidhya Bot backend (FastAPI).
+# Deploy: push this repo to GitHub, then in Render → New → Blueprint, pick the repo.
+# Render reads this file, builds backend/Dockerfile, and injects $PORT (the Dockerfile honours it).
+#
+# You MUST set GROQ_API_KEY in the Render dashboard (it is sync:false = secret, not in git).
+# Get a free key at https://console.groq.com/keys
+#
+# RAM note: sentence-transformers pulls PyTorch (~1GB+ resident). The free/starter
+# tiers (512MB) can OOM on boot — if the service crashes with "out of memory",
+# upgrade the instance to Standard (2GB) in the dashboard.
+services:
+  - type: web
+    name: vidhya-bot-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter           # bump to "standard" (2GB) if boot OOMs on PyTorch
+    region: oregon
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_API_KEY
+        sync: false          # set this secret in the Render dashboard
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: EMBEDDINGS_PROVIDER
+        value: sentence-transformers
+      - key: EMBEDDINGS_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: VECTOR_BACKEND
+        value: chroma
+      - key: CHROMA_DIR
+        value: ./data/chroma
+      - key: WHISPER_MODEL
+        value: base
+      - key: JWT_SECRET
+        generateValue: true  # Render generates a long random secret
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      # Set this to your deployed frontend origin (comma-separated for several):
+      - key: CORS_ORIGINS
+        value: https://your-frontend.vercel.app
